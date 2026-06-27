@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Skin AI | Professional Skincare Analytics & Routines</title>
+    <meta name="description" content="Production-ready client-side computer vision skin scanning platform. Analyze 12 skin metrics, track progress, and get verified, safe product matches.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Onboarding Modal Flow -->
+    <div id="onboardingModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <h3 id="modalTitle">Welcome to Smart Skin AI</h3>
+            <p>Your premium clinical-grade skin health assistant. Before starting, let's review our analysis guidelines:</p>
+            <div class="modal-steps">
+                <div class="modal-step-item">
+                    <div class="modal-step-icon">1</div>
+                    <div class="modal-step-text">
+                        <h4 style="font-size: 0.95rem; font-weight:700;">Even & Natural Lighting</h4>
+                        <p style="font-size: 0.8rem; color:var(--text-muted);">Ensure your face is lit evenly. Shadows can be misidentified as texture blemishes.</p>
+                    </div>
+                </div>
+                <div class="modal-step-item">
+                    <div class="modal-step-icon">2</div>
+                    <div class="modal-step-text">
+                        <h4 style="font-size: 0.95rem; font-weight:700;">Camera Focus Validation</h4>
+                        <p style="font-size: 0.8rem; color:var(--text-muted);">Hold still. Our AI automatically validates sharpness to prevent blurry assessments.</p>
+                    </div>
+                </div>
+                <div class="modal-step-item">
+                    <div class="modal-step-icon">3</div>
+                    <div class="modal-step-text">
+                        <h4 style="font-size: 0.95rem; font-weight:700;">100% Client-Side Privacy</h4>
+                        <p style="font-size: 0.8rem; color:var(--text-muted);">Your photo never leaves your device. All calculations are performed inside your browser.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="closeOnboarding()">Get Started</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header role="banner">
+            <div class="logo-group">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12C20,13.6 19.5,15.1 18.7,16.4L16.4,14.1C16.8,13.5 17,12.8 17,12A5,5 0 0,0 12,7C11.2,7 10.5,7.2 9.9,7.6L7.6,5.3C8.9,4.5 10.4,4 12,4M12,9A3,3 0 0,1 15,12C15,12.8 14.7,13.5 14.1,14.1C13.5,14.7 12.8,15 12,15A3,3 0 0,1 9,12C9,11.2 9.3,10.5 9.9,9.9C10.5,9.3 11.2,9 12,9Z" />
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Smart Skin AI</h1>
+                    <p>Clinical Portfolio Diagnostics</p>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle dark/light theme">
+                    <svg class="theme-light-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="theme-dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <div class="status-badge" role="status">
+                    <div class="status-indicator"></div>
+                    <span>Dermatology Engine V2</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- VIEW 1: LANDING HERO -->
+        <main>
+            <section id="view-landing" class="view-section active">
+                <div class="hero-layout">
+                    <div class="hero-content">
+                        <div class="hero-features">
+                            <div class="feature-pill">
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 15l-5-5 1.41-1.41L11 14.17l7.59-7.59L20 8l-9 9z"/></svg>
+                                zero Hallucinations Verification
+                            </div>
+                            <div class="feature-pill">
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                Image Quality Pre-Checks
+                            </div>
+                        </div>
+                        <h2>Portfolio-Ready Skin Analytics Platform</h2>
+                        <p>Analyze 12 distinct dermatological metrics with computed confidence parameters entirely in-browser. Get structured active routines from verified, safety-tested Indian formulations.</p>
+                        <div class="hero-cta-group">
+                            <button class="btn-primary" onclick="switchView('view-capture')">
+                                <span>Scan Skin Now</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                            <button class="btn-secondary" onclick="demoScanDirectly()">
+                                <span>Try Portfolio Demo</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual" aria-hidden="true">
+                        <div class="glow-ring"></div>
+                        <div class="visual-phone-mockup">
+                            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=500&auto=format&fit=crop" alt="Skin Scan Demo" class="mockup-avatar" id="mockupImg">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: CAMERA AND PHOTO UPLOAD -->
+            <section id="view-capture" class="view-section">
+                <div class="scan-grid">
+                    <div class="scan-box-card">
+                        <div class="scan-title-header" style="text-align: center; margin-bottom: 1.5rem; width: 100%;">
+                            <h3>Camera Diagnostics</h3>
+                            <p style="color:var(--text-muted)">Securely analyze your skin layers using local computer vision filters.</p>
+                        </div>
+
+                        <div class="media-viewport-container" id="mediaContainer">
+                            <!-- Webcam Feed -->
+                            <video id="webcamVideo" autoplay playsinline muted></video>
+                            <!-- Uploaded Image Preview -->
+                            <img id="uploadedImage" alt="Skin target viewport" crossOrigin="anonymous">
+                            <!-- Canvas overlay for scanning markers -->
+                            <canvas id="scanningCanvas"></canvas>
+                            
+                            <!-- Scanner Overlay -->
+                            <div class="scanner-overlay" id="scannerOverlay">
+                                <div class="scanner-laser"></div>
+                            </div>
+
+                            <!-- Quality Validation Warning alert -->
+                            <div id="qualityValidationWarning" class="validation-error-alert" role="alert">
+                                <strong>Image Validation Failed:</strong> <span id="qualityWarningText">Please try again.</span>
+                            </div>
+
+                            <!-- Default Empty Placeholder -->
+                            <div class="camera-placeholder" id="cameraPlaceholder">
+                                <div class="camera-placeholder-icon">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                                </div>
+                                <div>
+                                    <p>Access camera or drag a high-res photo to run the validator.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="viewport-controls">
+                            <!-- Upload options -->
+                            <input type="file" id="uploadInput" class="btn-upload-input" accept="image/*" onchange="handleFileUpload(event)" aria-label="Upload skin image file">
+                            <label for="uploadInput" class="btn-secondary dropzone-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                <span>Upload Image</span>
+                            </label>
+                            
+                            <!-- Camera Shutter -->
+                            <button class="btn-primary" id="startCamBtn" onclick="toggleWebcam()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                                <span id="camBtnText">Use Camera</span>
+                            </button>
+
+                            <button class="shutter-btn" id="shutterBtn" style="display:none;" onclick="captureWebcamFrame()" aria-label="Capture camera frame">
+                                <div class="shutter-inner"></div>
+                            </button>
+
+                            <!-- Start Scanner button -->
+                            <button class="btn-primary" id="analyzeBtn" style="display:none;" onclick="startSkinAnalysis()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                                    <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                                    <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                                    <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                                </svg>
+                                <span>Run AI Diagnostics</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SCAN INSTRUCTIONS & LOGS -->
+                    <div class="instructions-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <!-- Dynamic diagnostics checklist panel -->
+                        <div id="diagnosticsPanel" style="display: block;">
+                            <h4 style="margin-bottom: 0.75rem;">Image Quality Diagnostics</h4>
+                            <div class="diagnostics-metrics-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.85rem; margin-bottom: 1rem;">
+                                <div style="background: var(--bg-base); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-light);">
+                                    <span style="color:var(--text-muted);">Blur (Focus):</span> <strong id="diagBlur">--</strong>
+                                </div>
+                                <div style="background: var(--bg-base); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-light);">
+                                    <span style="color:var(--text-muted);">Brightness:</span> <strong id="diagBrightness">--</strong>
+                                </div>
+                                <div style="background: var(--bg-base); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-light);">
+                                    <span style="color:var(--text-muted);">Contrast:</span> <strong id="diagContrast">--</strong>
+                                </div>
+                                <div style="background: var(--bg-base); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-light);">
+                                    <span style="color:var(--text-muted);">Face Detection:</span> <strong id="diagFaceVisibility">--</strong>
+                                </div>
+                                <div style="background: var(--bg-base); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-light);">
+                                    <span style="color:var(--text-muted);">Centering:</span> <strong id="diagFaceCentering">--</strong>
+                                </div>
+                                <div style="background: var(--bg-base); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-light);">
+                                    <span style="color:var(--text-muted);">Occlusion:</span> <strong id="diagOcclusion">--</strong>
+                                </div>
+                                <div style="background: var(--bg-base); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-light);">
+                                    <span style="color:var(--text-muted);">Resolution:</span> <strong id="diagResolution">--</strong>
+                                </div>
+                                <div style="background: var(--bg-base); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-light);">
+                                    <span style="color:var(--text-muted);">Face Size:</span> <strong id="diagFaceSize">--</strong>
+                                </div>
+                            </div>
+                            <div style="background: var(--brand-sage-light); color: var(--brand-sage); padding: 0.6rem; border-radius: 12px; border: 1px solid var(--border-glow); font-size: 0.85rem; font-weight: 700; text-align: center; margin-bottom: 0.75rem;" id="diagReadyContainer">
+                                Ready for Analysis: <span id="diagReadyStatus">No Image</span>
+                            </div>
+                            <div id="guidanceMessageBox" style="background: rgba(22, 101, 52, 0.04); border: 1px dashed var(--border-glow); padding: 0.75rem; border-radius: 12px; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">
+                                Upload an image or capture a webcam frame to see live quality ratings.
+                            </div>
+                        </div>
+
+                        <!-- Active scan progress panel -->
+                        <div id="activeScanPanel" style="display: none; background: var(--bg-base); border: 1px solid var(--border-light); padding: 1.25rem; border-radius: 20px;">
+                            <h4 style="margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between;">
+                                <span>Scanning Face...</span>
+                                <span id="activeScanPercentage" style="color: var(--brand-sage); font-family: monospace;">0%</span>
+                            </h4>
+                            <div class="quiz-progress-bar" style="height: 6px; margin-bottom: 1rem;">
+                                <div class="quiz-progress-fill" id="scanProgressFill" style="width: 0%;"></div>
+                            </div>
+                            
+                            <div class="scan-checklist" style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8rem; font-family: monospace;">
+                                <div id="checkLighting">[ ] Checking Lighting...</div>
+                                <div id="checkFocus">[ ] Checking Focus...</div>
+                                <div id="checkFace">[ ] Detecting Face landmarks...</div>
+                                <div id="checkActives">[ ] Preparing AI routines...</div>
+                                <div id="checkFinal">[ ] Starting Skin Diagnosis...</div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 style="margin-bottom:0.75rem;">AI Scan Logs</h4>
+                            <div class="console-container" id="consoleLogs">
+                                <div class="console-line info">[SYS] Image validation pipeline initialized...</div>
+                                <div class="console-line info">[SYS] Standing by for media buffer...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: SKINTERVIEW QUESTIONNAIRE -->
+            <section id="view-questionnaire" class="view-section">
+                <div class="quiz-container">
+                    <div class="quiz-progress-bar" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                        <div class="quiz-progress-fill" id="quizProgressFill"></div>
+                    </div>
+
+                    <!-- Q1: Skin Type -->
+                    <div class="question-block active" data-qindex="0">
+                        <div class="question-text">1. How does your skin typically feel in the afternoon?</div>
+                        <div class="options-grid">
+                            <div class="option-card" onclick="selectQuizOption(0, 'oily', this)">
+                                <div class="option-title">Greasy and shiny all over</div>
+                                <div class="option-desc">Excess sebum production, enlarged pores, prone to breakouts.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(0, 'combination', this)">
+                                <div class="option-title">Shiny T-Zone, but dry cheeks</div>
+                                <div class="option-desc">Oily forehead/nose, dry or pulling cheek borders.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(0, 'dry', this)">
+                                <div class="option-title">Dry, tight, or flaky</div>
+                                <div class="option-desc">Lacks oil layers, visible dynamic lines, feels rough.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(0, 'normal', this)">
+                                <div class="option-title">Comfortable and balanced</div>
+                                <div class="option-desc">Neither excessively shiny nor dry. Clean skin feel.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2: Sensitivity -->
+                    <div class="question-block" data-qindex="1">
+                        <div class="question-text">2. How easily does your skin react to new products or friction?</div>
+                        <div class="options-grid">
+                            <div class="option-card" onclick="selectQuizOption(1, 'highly-sensitive', this)">
+                                <div class="option-title">Very easily (Redness & Stinging)</div>
+                                <div class="option-desc">Reacts to wind, fragrance, or active chemical ingredients.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(1, 'sensitised', this)">
+                                <div class="option-title">Occasionally (Tolerates some actives)</div>
+                                <div class="option-desc">Can handle low-potency serums, occasionally turns red.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(1, 'resilient', this)">
+                                <div class="option-title">Rarely (Resilient Skin)</div>
+                                <div class="option-desc">Strong barrier, tolerates high active concentrations.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(1, 'unknown', this)">
+                                <div class="option-title">Unsure / Varies</div>
+                                <div class="option-desc">Changes depending on water quality, stress, or diet.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3: Main Concern -->
+                    <div class="question-block" data-qindex="2">
+                        <div class="question-text">3. Choose your primary skin concern:</div>
+                        <div class="options-grid">
+                            <div class="option-card" onclick="selectQuizOption(2, 'acne', this)">
+                                <div class="option-title">Active Acne & Clogged Pores</div>
+                                <div class="option-desc">Pimples, blackheads, whiteheads, or hormonal cysts.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(2, 'hyperpigmentation', this)">
+                                <div class="option-title">Hyperpigmentation & Dark Spots</div>
+                                <div class="option-desc">Sun tan, dark acne scars (PIH), or melasma patches.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(2, 'dehydration', this)">
+                                <div class="option-title">Dehydration & Dullness</div>
+                                <div class="option-desc">Rough skin texture, lacks plumpness, tired appearance.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(2, 'aging', this)">
+                                <div class="option-title">Fine Lines & Elasticity Loss</div>
+                                <div class="option-desc">Wrinkles, loss of firmness, dynamic expression lines.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4: Age group -->
+                    <div class="question-block" data-qindex="3">
+                        <div class="question-text">4. Select your age bracket (Contextualizes cell turnover speed):</div>
+                        <div class="options-grid">
+                            <div class="option-card" onclick="selectQuizOption(3, 'under-20', this)">
+                                <div class="option-title">Under 20</div>
+                                <div class="option-desc">High cellular turnover; prioritize oil regulation and protection.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(3, '20-35', this)">
+                                <div class="option-title">20 - 35</div>
+                                <div class="option-desc">Active lifestyle; prevent premature aging and support barrier.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(3, '36-50', this)">
+                                <div class="option-title">36 - 50</div>
+                                <div class="option-desc">Decline in natural lipids; focus on active repair and density.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(3, 'above-50', this)">
+                                <div class="option-title">Above 50</div>
+                                <div class="option-desc">Muted cell renewal; focus on deep lipids and intense hydration.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q5: Climate -->
+                    <div class="question-block" data-qindex="4">
+                        <div class="question-text">5. What climate conditions are you experiencing currently?</div>
+                        <div class="options-grid">
+                            <div class="option-card" onclick="selectQuizOption(4, 'humid', this)">
+                                <div class="option-title">Hot & Humid (Coastal / Monsoon)</div>
+                                <div class="option-desc">High moisture; triggers excess sweat and sebum blockage.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(4, 'dry-cold', this)">
+                                <div class="option-title">Dry & Cold (Winter / Mountain)</div>
+                                <div class="option-desc">Evaporates skin moisture, triggers flakiness and tightness.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(4, 'moderate-ac', this)">
+                                <div class="option-title">Moderate / Air-Conditioned Indoors</div>
+                                <div class="option-desc">Artificial air-drying, moderate hydration loss.</div>
+                            </div>
+                            <div class="option-card" onclick="selectQuizOption(4, 'extreme-heat', this)">
+                                <div class="option-title">Extreme Heat (Dry Summers)</div>
+                                <div class="option-desc">Triggers heavy perspiration, redness, and rapid barrier depletion.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-navigation">
+                        <button class="btn-secondary" id="quizBackBtn" disabled onclick="navigateQuiz(-1)">
+                            <span>Back</span>
+                        </button>
+                        <button class="btn-primary" id="quizNextBtn" disabled onclick="navigateQuiz(1)">
+                            <span id="quizNextText">Next Question</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: ANALYSIS DASHBOARD -->
+            <section id="view-dashboard" class="view-section">
+                <div class="dashboard-layout">
+                    
+                    <!-- Top Diagnostics Hero Card -->
+                    <div class="dashboard-hero-card">
+                        <div class="report-summary">
+                            <h2>Clinical Skin Health Card</h2>
+                            <p>Derived from pixel analysis of captured frames cross-referenced with your skin profile.</p>
+                            <div class="badge-row">
+                                <div class="summary-badge skin-type" id="badgeSkinType">Oily Skin</div>
+                                <div class="summary-badge concern" id="badgeConcern">Acne Control</div>
+                                <div class="summary-badge environment" id="badgeClimate">Dry & Cold</div>
+                            </div>
+                        </div>
+
+                        <!-- Overall health ring -->
+                        <div class="score-widget-container">
+                            <div class="score-circle-outer">
+                                <svg class="svg-score-ring" width="200" height="200">
+                                    <circle class="circle-track" cx="100" cy="100" r="90"></circle>
+                                    <circle class="circle-fill" id="scoreFill" cx="100" cy="100" r="90"></circle>
+                                </svg>
+                                <div class="score-center-text">
+                                    <div class="score-number" id="dashboardScore">0</div>
+                                    <div class="score-label">Overall Index</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Diagnostic Scan Map Canvas Card -->
+                    <div class="dashboard-hero-card scan-map-card" style="margin-top: 0.5rem;">
+                        <div class="report-summary">
+                            <div class="feature-pill" style="display: inline-flex; align-self: flex-start; margin-bottom: 0.5rem;">
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                Computer Vision Map
+                            </div>
+                            <h3>AI Diagnostic Scan Map</h3>
+                            <p style="margin-bottom: 1.25rem;">Toggle the diagnostic overlay map to inspect localized skin conditions (sebum highlights, pore blockages, and redness zones) mapped by the scanning model.</p>
+                            <button class="btn-primary" id="toggleHeatmapBtn" onclick="toggleHeatmap()" style="padding: 0.75rem 1.5rem; font-size: 0.9rem;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <span id="heatmapBtnText">Hide AI Diagnostic Heatmap</span>
+                            </button>
+                        </div>
+                        <div style="display: flex; justify-content: center; width: 100%;">
+                            <div style="position: relative; width: 100%; max-width: 440px; aspect-ratio: 4/3; border-radius: 20px; border: 2px solid var(--border-light); overflow: hidden; background: #0c0b12; box-shadow: var(--shadow-premium);">
+                                <canvas id="heatmapCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 12-METRIC SKIN INDEX BREAKDOWN -->
+                    <div>
+                        <h3 class="metrics-section-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight:700; margin-bottom: 1.5rem; border-left: 4px solid var(--brand-sage); padding-left:0.75rem;">12-Metric Skin Assessment</h3>
+                        
+                        <div class="metrics-grid">
+                            
+                            <!-- Hydration -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Hydration Level</span>
+                                    <span id="badge-status-hydration" class="metric-badge-status optimal">Optimal</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar hydration" id="barHydration"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valHydration">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confHydration">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Sebum / Oil -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Oil / Sebum Level</span>
+                                    <span id="badge-status-oil" class="metric-badge-status balanced">Balanced</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar oil" id="barOil"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valOil">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confOil">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Redness / Erythema -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Redness (Erythema)</span>
+                                    <span id="badge-status-redness" class="metric-badge-status optimal">Optimal</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar redness" id="barRedness"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valRedness">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confRedness">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Acne Severity -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Acne / Blemish Index</span>
+                                    <span id="badge-status-acne" class="metric-badge-status optimal">Clear</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar acne" id="barAcne"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valAcne">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confAcne">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Hyperpigmentation -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Hyperpigmentation</span>
+                                    <span id="badge-status-hyperpigmentation" class="metric-badge-status optimal">Normal</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar spots" id="barHyperpigmentation"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valHyperpigmentation">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confHyperpigmentation">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Dark Spots -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Dark Spots (Est. Count)</span>
+                                    <span id="badge-status-darkSpots" class="metric-badge-status optimal">Minimal</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar spots" id="barDarkSpots"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Count: <strong id="countDarkSpots">0 spots</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confDarkSpots">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Pores -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Pores Size Index</span>
+                                    <span id="badge-status-pores" class="metric-badge-status optimal">Tight</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar oil" id="barPores"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valPores">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confPores">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Fine Lines -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Fine Lines</span>
+                                    <span id="badge-status-fineLines" class="metric-badge-status optimal">Minimal</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar spots" id="barFineLines"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valFineLines">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confFineLines">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Wrinkles -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Wrinkles Depth</span>
+                                    <span id="badge-status-wrinkles" class="metric-badge-status optimal">Minimal</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar spots" id="barWrinkles"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valWrinkles">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confWrinkles">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Texture Uniformity -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Texture Uniformity</span>
+                                    <span id="badge-status-texture" class="metric-badge-status optimal">Smooth</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar hydration" id="barTexture"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valTexture">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confTexture">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Dark Circles -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Dark Circles</span>
+                                    <span id="badge-status-darkCircles" class="metric-badge-status optimal">Minimal</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar spots" id="barDarkCircles"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valDarkCircles">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confDarkCircles">0%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Barrier Resilience -->
+                            <div class="metric-gauge-card">
+                                <div class="metric-header">
+                                    <span class="metric-title">Barrier Resilience</span>
+                                    <span id="badge-status-resilience" class="metric-badge-status optimal">Strong</span>
+                                </div>
+                                <div class="metric-gauge-track">
+                                    <div class="metric-gauge-bar hydration" id="barResilience"></div>
+                                </div>
+                                <div class="metric-footer-row">
+                                    <span>Analyzed: <strong id="valResilience">0%</strong></span>
+                                    <span>Confidence: <strong class="metric-confidence" id="confResilience">0%</strong></span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- PROGRESS TRACKING & HISTORICAL SLIDER COMPARISONS -->
+                    <div class="history-section-layout">
+                        
+                        <!-- History Database list -->
+                        <div class="history-card">
+                            <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight:700; margin-bottom: 1.25rem;">Scan History Database</h3>
+                            <div class="history-list" id="historyListContainer">
+                                <div class="history-item empty" style="text-align: center; color: var(--text-muted); cursor: default;">
+                                    No scan history saved in LocalStorage yet. Save your current scan.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Line graph -->
+                        <div class="history-card">
+                            <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight:700; margin-bottom: 0.5rem;">Index Score Progress Tracker</h3>
+                            <p style="font-size: 0.8rem; color:var(--text-muted); margin-bottom: 1rem;">Visualizes your Skin Index trajectory across all logged sessions.</p>
+                            <div class="chart-container" id="chartWrapper">
+                                <span style="color:var(--text-muted); font-size:0.85rem;">Need at least 2 database logs to plot trend.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BEFORE / AFTER VIEWPORT SLIDER -->
+                    <div class="dashboard-hero-card" id="comparisonSectionCard" style="display:none;">
+                        <div class="comparison-container">
+                            <div>
+                                <h3 style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem;">Before & After Visual Progress Slider</h3>
+                                <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom: 1.5rem;">Select any two historical scans in the database list to inspect changes side-by-side. Slide the vertical divider across your face portrait.</p>
+                                
+                                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                    <div style="font-size:0.85rem;">
+                                        <span style="color: var(--text-muted)">Before:</span> <strong id="compareBeforeDate">No selection</strong> 
+                                        <span style="background: var(--brand-sage-light); color:var(--brand-sage); font-size:0.75rem; padding: 2px 6px; border-radius: 4px; margin-left: 6px;">Score: <span id="compareBeforeScore">-</span></span>
+                                    </div>
+                                    <div style="font-size:0.85rem;">
+                                        <span style="color: var(--text-muted)">After:</span> <strong id="compareAfterDate">No selection</strong>
+                                        <span style="background: var(--brand-sage-light); color:var(--brand-sage); font-size:0.75rem; padding: 2px 6px; border-radius: 4px; margin-left: 6px;">Score: <span id="compareAfterScore">-</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Interactive Slider Frame -->
+                            <div>
+                                <div class="slider-viewport" id="sliderViewport">
+                                    <canvas id="sliderCanvas" class="slider-canvas"></canvas>
+                                    <div class="slider-handle-bar" id="sliderHandleBar">
+                                        <div class="slider-handle-button">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l-7 7 7 7"/></svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROUTINE RECOMMENDATION COLUMNS -->
+                    <div>
+                        <h3 class="metrics-section-title" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight:700; margin-bottom: 1.5rem; border-left: 4px solid var(--brand-sage); padding-left:0.75rem;">Structured Care Recommendations</h3>
+                        
+                        <!-- Ingredient recommendations -->
+                        <div class="dashboard-hero-card" style="margin-bottom: 2rem; display:grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: flex-start;">
+                            <div style="background: rgba(22, 101, 52, 0.05); border: 1px solid var(--border-glow); padding: 1.5rem; border-radius: 20px;">
+                                <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight:700; color:var(--accent-emerald); margin-bottom: 0.75rem; display:flex; align-items:center; gap: 0.5rem;">
+                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                    Actives to Prioritize
+                                </h4>
+                                <ul id="ingredientsToPrioritize" style="font-size: 0.85rem; color:var(--text-secondary); padding-left: 1.25rem; display:flex; flex-direction:column; gap:0.5rem;">
+                                    <!-- Dynamic -->
+                                </ul>
+                            </div>
+                            
+                            <div style="background: rgba(190, 18, 60, 0.04); border: 1px solid rgba(190, 18, 60, 0.15); padding: 1.5rem; border-radius: 20px;">
+                                <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight:700; color:var(--accent-rose); margin-bottom: 0.75rem; display:flex; align-items:center; gap: 0.5rem;">
+                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                    Ingredients to Avoid
+                                </h4>
+                                <ul id="ingredientsToAvoid" style="font-size: 0.85rem; color:var(--text-secondary); padding-left: 1.25rem; display:flex; flex-direction:column; gap:0.5rem;">
+                                    <!-- Dynamic -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="routine-grid">
+                            
+                            <!-- Morning Routine Column -->
+                            <div class="routine-column am">
+                                <div class="routine-header">
+                                    <div class="routine-badge-icon" style="background: var(--accent-amber); display:flex; align-items:center; justify-content:center; border-radius: 10px; width:38px; height:38px;">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+                                            <path d="M12,18A6,6 0 1,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="routine-header-text">
+                                        <h4>Morning Routine (AM)</h4>
+                                        <p>Focuses on protection, hydration, and defense</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="product-recommendations-list" id="amRoutineList">
+                                    <!-- JS Populated Product Cards -->
+                                </div>
+                            </div>
+
+                            <!-- Night Routine Column -->
+                            <div class="routine-column pm">
+                                <div class="routine-header">
+                                    <div class="routine-badge-icon" style="background: var(--brand-sage); display:flex; align-items:center; justify-content:center; border-radius: 10px; width:38px; height:38px;">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+                                            <path d="M12 2A10 10 0 0 0 2 12A10 10 0 0 0 12 22A10 10 0 0 0 22 12A10 10 0 0 0 12 2M12 4A8 8 0 0 1 20 12A8 8 0 0 1 12 20A8 8 0 0 1 4 12A8 8 0 0 1 12 4M12 7A5 5 0 0 0 7 12A5 5 0 0 0 12 17A5 5 0 0 0 17 12H15A3 3 0 0 1 12 15A3 3 0 0 1 9 12A3 3 0 0 1 12 9V7Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="routine-header-text">
+                                        <h4>Night Routine (PM)</h4>
+                                        <p>Focuses on intense repair, renewal, and barrier nutrition</p>
+                                    </div>
+                                </div>
+
+                                <div class="product-recommendations-list" id="pmRoutineList">
+                                    <!-- JS Populated Product Cards -->
+                                </div>
+                            </div>
+
+                            <!-- Weekly Intensive Routine Column -->
+                            <div class="routine-column weekly">
+                                <div class="routine-header">
+                                    <div class="routine-badge-icon" style="background: var(--accent-sky); display:flex; align-items:center; justify-content:center; border-radius: 10px; width:38px; height:38px;">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+                                            <path d="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="routine-header-text">
+                                        <h4>Weekly Treatment Plan</h4>
+                                        <p>Peels, masks, and specialized barrier resets to accelerate clarity</p>
+                                    </div>
+                                </div>
+
+                                <div class="product-recommendations-list" id="weeklyRoutineList">
+                                    <!-- JS Populated Product Cards -->
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Lifestyle, Sleep & Hydration Guides -->
+                    <div class="dashboard-hero-card" style="display:grid; grid-template-columns: 1fr; gap:2.5rem; align-items:flex-start;">
+                        <div>
+                            <h3 style="font-family: var(--font-heading); font-size:1.5rem; font-weight:700; margin-bottom: 1.5rem; border-left:4px solid var(--brand-sage); padding-left:0.75rem;">AI Lifestyle & Bio-Hacking Guide</h3>
+                            <div class="routine-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                                
+                                <div style="background:var(--bg-base); padding: 1.5rem; border-radius: 18px; border:1px solid var(--border-light)">
+                                    <h5 style="font-weight:700; font-size:1rem; margin-bottom:0.5rem; color:var(--brand-sage)">💧 Daily Hydration Strategy</h5>
+                                    <p id="lifestyleHydration" style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;"></p>
+                                </div>
+
+                                <div style="background:var(--bg-base); padding: 1.5rem; border-radius: 18px; border:1px solid var(--border-light)">
+                                    <h5 style="font-weight:700; font-size:1rem; margin-bottom:0.5rem; color:var(--accent-amber)">🛌 Circadian Sleep Strategy</h5>
+                                    <p id="lifestyleSleep" style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;"></p>
+                                </div>
+
+                                <div style="background:var(--bg-base); padding: 1.5rem; border-radius: 18px; border:1px solid var(--border-light)">
+                                    <h5 style="font-weight:700; font-size:1rem; margin-bottom:0.5rem; color:var(--accent-sky)">🌿 Diet & Environment advice</h5>
+                                    <p id="lifestyleGeneral" style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;"></p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zero-Negatives Clean Formula Guarantee Card -->
+                    <div style="background: rgba(22, 101, 52, 0.05); border: 1px solid var(--border-glow); padding: 1.75rem; border-radius: 24px; display: flex; align-items: center; gap: 1.25rem; backdrop-filter: blur(20px);">
+                        <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--brand-sage-light); display: flex; align-items: center; justify-content: center; color: var(--brand-sage); flex-shrink: 0; box-shadow: var(--shadow-glow);">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 15l-5-5 1.41-1.41L11 14.17l7.59-7.59L20 8l-9 9z"/></svg>
+                        </div>
+                        <div>
+                            <h5 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--brand-sage);">Zero-Negatives Active Skincare Guarantee</h5>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.45; margin: 0;">Routines are matched directly from our database using certified formulations. Recommended active serums are hypoallergenic, fragrance-free, and matched based on local climate sweat thresholds to prevent chemical acne flares. <em>We recommend a 24-hour patch test before applying any active serum.</em></p>
+                        </div>
+                    </div>
+
+                    <!-- Footer Operations -->
+                    <div class="report-footer">
+                        <button class="btn-secondary" onclick="switchView('view-capture')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                            <span>Re-Scan Skin</span>
+                        </button>
+                        <button class="btn-primary" onclick="window.print()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                            <span>Export PDF Report</span>
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- VIEW 5: DYNAMIC PRODUCT DETAILS VIEW -->
+            <section id="view-product-details" class="view-section">
+                <div class="report-container">
+                    
+                    <!-- Back navigation -->
+                    <button class="btn-secondary" onclick="switchView('view-results')" style="margin-bottom: 2rem; align-self: flex-start; display: flex; align-items: center; gap: 0.5rem; width: fit-content;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        <span>Back to Skin Report</span>
+                    </button>
+
+                    <!-- Main Split-Screen Product View -->
+                    <div class="scan-grid" style="grid-template-columns: 1fr 1.2fr; gap: 3rem;">
+                        
+                        <!-- Left Column: Media, Actions, Interactive Face Map -->
+                        <div style="display: flex; flex-direction: column; gap: 2rem;">
+                            
+                            <!-- Hero Card -->
+                            <div class="scan-box-card" style="padding: 1.5rem; align-items: stretch; position: relative;">
+                                <!-- Badges wrapper -->
+                                <div style="position: absolute; top: 1rem; left: 1rem; display: flex; flex-direction: column; gap: 0.5rem; z-index: 10;">
+                                    <span id="detailBestSellerBadge" class="badge-accent" style="display: none; background: var(--accent-rose); color: white;">Best Seller</span>
+                                    <span id="detailBudgetBadge" class="badge-accent" style="display: none; background: var(--accent-sky); color: white;">Budget Choice</span>
+                                    <span id="detailDermBadge" class="badge-accent" style="display: none; background: var(--brand-sage); color: white;">Derm Inspired</span>
+                                </div>
+
+                                <div class="media-viewport-container" style="background: var(--bg-base); height: 320px; aspect-ratio: auto; border: none; margin-bottom: 1.5rem; border-radius: 18px;">
+                                    <img id="detailHeroImage" src="" alt="Product Hero Image" style="display: block; object-fit: contain; width: 100%; height: 100%;">
+                                </div>
+                                
+                                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                    <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                                        <div style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700;">
+                                            <span id="detailPrice" style="color: var(--text-primary);">--</span>
+                                            <span id="detailDiscountPrice" style="color: var(--accent-rose); font-size: 1.1rem; text-decoration: line-through; margin-left: 0.5rem; opacity: 0.6;"></span>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: 0.25rem; font-size: 0.9rem;">
+                                            <span style="color: var(--accent-amber);">★</span>
+                                            <strong id="detailRating">4.7</strong>
+                                            <span style="color: var(--text-muted);">(<span id="detailReviews">1,200</span> reviews)</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.8rem; border-top: 1px solid var(--border-light); padding-top: 0.75rem;">
+                                        <div><span style="color: var(--text-muted);">Size:</span> <strong id="detailSize">--</strong></div>
+                                        <div><span style="color: var(--text-muted);">Shelf Life:</span> <strong id="detailShelfLife">--</strong></div>
+                                        <div><span style="color: var(--text-muted);">Origin:</span> <strong id="detailMadeIn">--</strong></div>
+                                        <div><span style="color: var(--text-muted);">Verified Link:</span> <strong style="color: var(--accent-emerald);">Active ✓</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Face Application Map -->
+                            <div class="scan-box-card" style="padding: 1.75rem; align-items: center;">
+                                <h4 style="margin-bottom: 0.25rem; text-align: center;">Interactive Application Map</h4>
+                                <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-bottom: 1.5rem;">Visual guide on exactly where to apply and zones to bypass</p>
+                                
+                                <div style="width: 200px; height: 230px; position: relative;">
+                                    <svg viewBox="0 0 100 120" style="width: 100%; height: 100%;">
+                                        <!-- Head Outline -->
+                                        <path d="M50 15 C25 15, 20 40, 20 65 C20 90, 35 110, 50 110 C65 110, 80 90, 80 65 C80 40, 75 15, 50 15 Z" fill="rgba(6, 182, 212, 0.05)" stroke="var(--border-light)" stroke-width="1.5"></path>
+                                        
+                                        <!-- Forehead zone -->
+                                        <path id="faceForehead" d="M26 30 C35 22, 65 22, 74 30 C76 42, 24 42, 26 30 Z" fill="rgba(22, 163, 74, 0.15)" stroke="var(--brand-sage)" stroke-width="0.75" style="cursor: pointer; transition: all 0.2s;"></path>
+                                        
+                                        <!-- Left Cheek zone -->
+                                        <path id="faceLeftCheek" d="M22 60 C21 82, 42 98, 44 98 C36 78, 30 60, 22 60 Z" fill="rgba(22, 163, 74, 0.15)" stroke="var(--brand-sage)" stroke-width="0.75" style="cursor: pointer; transition: all 0.2s;"></path>
+                                        
+                                        <!-- Right Cheek zone -->
+                                        <path id="faceRightCheek" d="M78 60 C79 82, 58 98, 56 98 C64 78, 70 60, 78 60 Z" fill="rgba(22, 163, 74, 0.15)" stroke="var(--brand-sage)" stroke-width="0.75" style="cursor: pointer; transition: all 0.2s;"></path>
+                                        
+                                        <!-- Nose zone -->
+                                        <path id="faceNose" d="M46 50 C46 50, 50 48, 54 50 L56 75 L44 75 Z" fill="rgba(22, 163, 74, 0.15)" stroke="var(--brand-sage)" stroke-width="0.75" style="cursor: pointer; transition: all 0.2s;"></path>
+                                        
+                                        <!-- Chin zone -->
+                                        <path id="faceChin" d="M42 98 C45 98, 55 98, 58 98 C54 108, 46 108, 42 98 Z" fill="rgba(22, 163, 74, 0.15)" stroke="var(--brand-sage)" stroke-width="0.75" style="cursor: pointer; transition: all 0.2s;"></path>
+                                        
+                                        <!-- Eye zones (crossed out - always avoid) -->
+                                        <circle cx="37" cy="48" r="4.5" fill="rgba(225, 29, 72, 0.1)" stroke="var(--accent-rose)" stroke-width="1"></circle>
+                                        <line x1="34" y1="45" x2="40" y2="51" stroke="var(--accent-rose)" stroke-width="1.2"></line>
+                                        <line x1="40" y1="45" x2="34" y2="51" stroke="var(--accent-rose)" stroke-width="1.2"></line>
+                                        
+                                        <circle cx="63" cy="48" r="4.5" fill="rgba(225, 29, 72, 0.1)" stroke="var(--accent-rose)" stroke-width="1"></circle>
+                                        <line x1="60" y1="45" x2="66" y2="51" stroke="var(--accent-rose)" stroke-width="1.2"></line>
+                                        <line x1="66" y1="45" x2="60" y2="51" stroke="var(--accent-rose)" stroke-width="1.2"></line>
+                                        
+                                        <!-- Lips zone (crossed out - always avoid) -->
+                                        <path d="M42 84 C46 80, 54 80, 58 84 C54 88, 46 88, 42 84 Z" fill="rgba(225, 29, 72, 0.1)" stroke="var(--accent-rose)" stroke-width="1"></path>
+                                        <line x1="45" y1="81" x2="55" y2="87" stroke="var(--accent-rose)" stroke-width="1.2"></line>
+                                    </svg>
+                                </div>
+                                
+                                <div id="faceMapGuidance" style="background: var(--bg-base); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.8rem; width: 100%; border: 1px dashed var(--border-light); text-align: center; color: var(--text-secondary); line-height: 1.45;">
+                                    Target zones loaded.
+                                </div>
+                            </div>
+                            
+                            <!-- Operations / Actions -->
+                            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                <a id="detailBuyBtn" href="#" target="_blank" class="btn-primary" style="text-align: center; text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 0.5rem; height: 50px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                                    <span>Buy From Official Website</span>
+                                </a>
+                                <button class="btn-secondary" onclick="openCompareTrigger()" style="height: 50px; display: flex; justify-content: center; align-items: center; gap: 0.5rem;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
+                                    <span>Compare Product Specs</span>
+                                </button>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                                    <button class="btn-secondary" onclick="bookmarkProduct()" style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; font-size: 0.85rem;">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                                        <span id="bookmarkBtnText">Bookmark</span>
+                                    </button>
+                                    <button class="btn-secondary" onclick="shareProduct()" style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; font-size: 0.85rem;">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                                        <span>Share Link</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                        
+                        <!-- Right Column: AI Explanations, Ingredients, Routines, Alternatives -->
+                        <div style="display: flex; flex-direction: column; gap: 2rem;">
+                            
+                            <!-- Header / Metadata -->
+                            <div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span id="detailBrand" style="font-size: 1.1rem; color: var(--brand-sage); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">--</span>
+                                    <div class="badge-accent" id="detailMatchBadge" style="background: var(--brand-sage-light); color: var(--brand-sage); font-weight: 700; border: 1px solid var(--border-glow); padding: 0.35rem 0.75rem; border-radius: 99px;">-- AI Match</div>
+                                </div>
+                                <h1 id="detailName" style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.75rem; color: var(--text-primary);">--</h1>
+                                
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;" id="detailTagsContainer">
+                                    <!-- Dynamic Concern & Skin Type Tags -->
+                                </div>
+                            </div>
+
+                            <!-- AI Selection Explanation -->
+                            <div class="dashboard-hero-card" style="margin-bottom: 0; padding: 2rem; background: linear-gradient(135deg, rgba(22, 163, 74, 0.05), rgba(6, 182, 212, 0.02));">
+                                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; color: var(--brand-sage);">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                    <span>AI Clinician Explanation</span>
+                                </h4>
+                                <p id="detailAIExplanation" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; margin: 0;">--</p>
+                            </div>
+
+                            <!-- AI Match Compatibility Score Breakdown -->
+                            <div class="scan-box-card" style="padding: 1.75rem; align-items: stretch;">
+                                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem;">AI Compatibility Breakdown</h4>
+                                
+                                <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1rem;">
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.25rem;">
+                                            <span>Skin Type Match</span>
+                                            <strong id="breakdownSkinType">--</strong>
+                                        </div>
+                                        <div class="quiz-progress-bar" style="height: 4px;"><div class="quiz-progress-fill" id="fillSkinType" style="width: 0%;"></div></div>
+                                    </div>
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.25rem;">
+                                            <span>Acne Compatibility</span>
+                                            <strong id="breakdownAcne">--</strong>
+                                        </div>
+                                        <div class="quiz-progress-bar" style="height: 4px;"><div class="quiz-progress-fill" id="fillAcne" style="width: 0%;"></div></div>
+                                    </div>
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.25rem;">
+                                            <span>Pigmentation Clearance</span>
+                                            <strong id="breakdownPigment">--</strong>
+                                        </div>
+                                        <div class="quiz-progress-bar" style="height: 4px;"><div class="quiz-progress-fill" id="fillPigment" style="width: 0%;"></div></div>
+                                    </div>
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.25rem;">
+                                            <span>Hydration Replenish</span>
+                                            <strong id="breakdownHydration">--</strong>
+                                        </div>
+                                        <div class="quiz-progress-bar" style="height: 4px;"><div class="quiz-progress-fill" id="fillHydration" style="width: 0%;"></div></div>
+                                    </div>
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.25rem;">
+                                            <span>Barrier / Sensitivity Safety</span>
+                                            <strong id="breakdownSensitivity">--</strong>
+                                        </div>
+                                        <div class="quiz-progress-bar" style="height: 4px;"><div class="quiz-progress-fill" id="fillSensitivity" style="width: 0%;"></div></div>
+                                    </div>
+                                </div>
+                                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; margin: 0;">Scores are computed dynamically comparing formula concentration values to your computed index profiles, skin dryness variables, and hyperpigmentation measurements.</p>
+                            </div>
+
+                            <!-- Formulation Active Ingredient Grid -->
+                            <div class="scan-box-card" style="padding: 1.75rem; align-items: stretch;">
+                                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Clinical Ingredient Analysis</h4>
+                                
+                                <div style="overflow-x: auto; width: 100%;">
+                                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.8rem; min-width: 500px;">
+                                        <thead>
+                                            <tr style="border-bottom: 2px solid var(--border-light); color: var(--text-muted);">
+                                                <th style="padding: 0.75rem 0.5rem;">Ingredient</th>
+                                                <th style="padding: 0.75rem 0.5rem;">Clinical Purpose</th>
+                                                <th style="padding: 0.75rem 0.5rem;">Evidence Level</th>
+                                                <th style="padding: 0.75rem 0.5rem;">Comedogenic</th>
+                                                <th style="padding: 0.75rem 0.5rem;">Sensitive Safe</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="detailIngredientsTableBody">
+                                            <!-- JS Populated Ingredient Rows -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- How / When / How much to Apply -->
+                            <div class="scan-box-card" style="padding: 1.75rem; align-items: stretch;">
+                                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem;">Routine Directions & Dosage</h4>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                                    <div>
+                                        <h5 style="color: var(--brand-sage); font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.25rem;">
+                                            <span>☀️ Morning Routine</span>
+                                        </h5>
+                                        <ol id="routineMorningSteps" style="font-size: 0.8rem; color: var(--text-secondary); padding-left: 1.25rem; line-height: 1.6; margin: 0;">
+                                            <li>Wash face with cleanser.</li>
+                                            <li>Pat dry.</li>
+                                            <li>Apply moisturizer.</li>
+                                            <li>Finish with SPF.</li>
+                                        </ol>
+                                    </div>
+                                    <div>
+                                        <h5 style="color: var(--accent-rose); font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.25rem;">
+                                            <span>🌙 Night Routine</span>
+                                        </h5>
+                                        <ol id="routineNightSteps" style="font-size: 0.8rem; color: var(--text-secondary); padding-left: 1.25rem; line-height: 1.6; margin: 0;">
+                                            <li>Cleanse.</li>
+                                            <li>Pat dry.</li>
+                                            <li>Apply active serum.</li>
+                                            <li>Seal with moisturizer.</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+                                    <div style="background: var(--bg-base); padding: 0.75rem; border-radius: 12px; text-align: center; border: 1px solid var(--border-light);">
+                                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">How Much</span>
+                                        <strong id="directionsDosage" style="font-size: 0.85rem; color: var(--text-primary);">--</strong>
+                                    </div>
+                                    <div style="background: var(--bg-base); padding: 0.75rem; border-radius: 12px; text-align: center; border: 1px solid var(--border-light);">
+                                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">When to Apply</span>
+                                        <div id="directionsWhenBadges" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem;">
+                                            <!-- Badges -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Warnings, Contraindications & Patch Test -->
+                            <div class="scan-box-card" style="padding: 1.75rem; align-items: stretch; border-left: 4px solid var(--accent-rose);">
+                                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: var(--accent-rose); display: flex; align-items: center; gap: 0.5rem;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                    <span>Actives to Avoid / Conflicts</span>
+                                </h4>
+                                
+                                <div id="detailConflictsList" style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.8rem; margin-bottom: 1.25rem;">
+                                    <!-- Dynamic conflict warnings -->
+                                </div>
+
+                                <div style="background: rgba(190, 18, 60, 0.03); border: 1px dashed rgba(190, 18, 60, 0.2); padding: 0.85rem; border-radius: 14px; font-size: 0.78rem; line-height: 1.45; color: var(--text-secondary);">
+                                    <strong style="color: var(--accent-rose); display: block; margin-bottom: 0.25rem;">⚠️ Clinical Patch Test Directive:</strong>
+                                    Apply a small pea-sized amount behind your ear lobe or along the inner forearm skin for 24 hours. Check for redness, stinging, or micro-hives. If irritation flares, rinse immediately and discontinue face application.
+                                </div>
+                            </div>
+
+                            <!-- Expected Results Timeline -->
+                            <div class="scan-box-card" style="padding: 1.75rem; align-items: stretch;">
+                                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem;">Expected Results Timeline</h4>
+                                
+                                <div style="display: flex; flex-direction: column; gap: 1rem; position: relative;" class="timeline-container">
+                                    <div style="display: flex; gap: 1rem;">
+                                        <div style="font-weight: 800; font-size: 0.85rem; color: var(--brand-sage); width: 60px; flex-shrink: 0; text-align: right;">Week 1</div>
+                                        <div id="timelineWeek1" style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">Skin adjustments begin.</div>
+                                    </div>
+                                    <div style="display: flex; gap: 1rem;">
+                                        <div style="font-weight: 800; font-size: 0.85rem; color: var(--brand-sage); width: 60px; flex-shrink: 0; text-align: right;">Week 2</div>
+                                        <div id="timelineWeek2" style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">Initial hydration or sebum clearing markers.</div>
+                                    </div>
+                                    <div style="display: flex; gap: 1rem;">
+                                        <div style="font-weight: 800; font-size: 0.85rem; color: var(--brand-sage); width: 60px; flex-shrink: 0; text-align: right;">Week 4</div>
+                                        <div id="timelineWeek4" style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">Cell turnover cycles show texture smoothing.</div>
+                                    </div>
+                                    <div style="display: flex; gap: 1rem;">
+                                        <div style="font-weight: 800; font-size: 0.85rem; color: var(--brand-sage); width: 60px; flex-shrink: 0; text-align: right;">Week 8</div>
+                                        <div id="timelineWeek8" style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">Reduction in pigmentation boundaries or acne outbreaks.</div>
+                                    </div>
+                                    <div style="display: flex; gap: 1rem;">
+                                        <div style="font-weight: 800; font-size: 0.85rem; color: var(--brand-sage); width: 60px; flex-shrink: 0; text-align: right;">Week 12</div>
+                                        <div id="timelineWeek12" style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">Consistent users notice structural clarity.</div>
+                                    </div>
+                                </div>
+                                <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 1rem; line-height: 1.4; font-style: italic;">* Timelines are cosmetic estimations based on typical molecular trials. Individual skin rates vary based on hydration, UV exposure, and genetics.</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Grid: 6 Alternative Product Recommendations -->
+                    <div style="margin-top: 4rem;">
+                        <h3 style="font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; margin-bottom: 1.5rem; border-left: 4px solid var(--brand-sage); padding-left: 0.75rem;">AI Alternative Formulations</h3>
+                        
+                        <div class="routine-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                            <!-- Alternative 1: Budget -->
+                            <div class="product-recommendation-card" style="padding: 1.25rem;">
+                                <div class="badge-accent" style="background: var(--accent-sky); color: white; margin-bottom: 0.5rem;">Best Budget Alternative</div>
+                                <h4 id="altBudgetBrand" style="font-size: 0.8rem; color: var(--brand-sage); text-transform: uppercase;">Minimalist</h4>
+                                <h3 id="altBudgetName" style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0 0.75rem;">Salicylic Acid</h3>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto;">
+                                    <strong id="altBudgetPrice">₹299</strong>
+                                    <button class="btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.75rem;" onclick="viewAlternativeDetail('budget')">Details</button>
+                                </div>
+                            </div>
+
+                            <!-- Alternative 2: Indian -->
+                            <div class="product-recommendation-card" style="padding: 1.25rem;">
+                                <div class="badge-accent" style="background: var(--brand-sage); color: white; margin-bottom: 0.5rem;">Best Indian Alternative</div>
+                                <h4 id="altIndianBrand" style="font-size: 0.8rem; color: var(--brand-sage); text-transform: uppercase;">Deconstruct</h4>
+                                <h3 id="altIndianName" style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0 0.75rem;">Clearing Cleanser</h3>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto;">
+                                    <strong id="altIndianPrice">₹349</strong>
+                                    <button class="btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.75rem;" onclick="viewAlternativeDetail('indian')">Details</button>
+                                </div>
+                            </div>
+
+                            <!-- Alternative 3: Korean -->
+                            <div class="product-recommendation-card" style="padding: 1.25rem;">
+                                <div class="badge-accent" style="background: var(--accent-amber); color: white; margin-bottom: 0.5rem;">Best Korean Alternative</div>
+                                <h4 id="altKoreanBrand" style="font-size: 0.8rem; color: var(--brand-sage); text-transform: uppercase;">Cosrx</h4>
+                                <h3 id="altKoreanName" style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0 0.75rem;">Low pH Gel Cleanser</h3>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto;">
+                                    <strong id="altKoreanPrice">₹750</strong>
+                                    <button class="btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.75rem;" onclick="viewAlternativeDetail('korean')">Details</button>
+                                </div>
+                            </div>
+
+                            <!-- Alternative 4: Premium -->
+                            <div class="product-recommendation-card" style="padding: 1.25rem;">
+                                <div class="badge-accent" style="background: var(--accent-rose); color: white; margin-bottom: 0.5rem;">Best Premium Alternative</div>
+                                <h4 id="altPremiumBrand" style="font-size: 0.8rem; color: var(--brand-sage); text-transform: uppercase;">La Roche-Posay</h4>
+                                <h3 id="altPremiumName" style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0 0.75rem;">Toleriane Dermo</h3>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto;">
+                                    <strong id="altPremiumPrice">₹1,899</strong>
+                                    <button class="btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.75rem;" onclick="viewAlternativeDetail('premium')">Details</button>
+                                </div>
+                            </div>
+
+                            <!-- Alternative 5: Dermatologist -->
+                            <div class="product-recommendation-card" style="padding: 1.25rem;">
+                                <div class="badge-accent" style="background: #6366f1; color: white; margin-bottom: 0.5rem;">Dermatologist Choice</div>
+                                <h4 id="altDermBrand" style="font-size: 0.8rem; color: var(--brand-sage); text-transform: uppercase;">CeraVe</h4>
+                                <h3 id="altDermName" style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0 0.75rem;">Hydrating Cleanser</h3>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto;">
+                                    <strong id="altDermPrice">₹450</strong>
+                                    <button class="btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.75rem;" onclick="viewAlternativeDetail('dermatologist')">Details</button>
+                                </div>
+                            </div>
+
+                            <!-- Alternative 6: Sensitive -->
+                            <div class="product-recommendation-card" style="padding: 1.25rem;">
+                                <div class="badge-accent" style="background: #14b8a6; color: white; margin-bottom: 0.5rem;">Sensitive Skin Safe</div>
+                                <h4 id="altSensitiveBrand" style="font-size: 0.8rem; color: var(--brand-sage); text-transform: uppercase;">Cetaphil</h4>
+                                <h3 id="altSensitiveName" style="font-size: 1rem; font-weight: 700; margin: 0.25rem 0 0.75rem;">Gentle Skin Cleanser</h3>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto;">
+                                    <strong id="altSensitivePrice">₹333</strong>
+                                    <button class="btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.75rem;" onclick="viewAlternativeDetail('sensitive')">Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <!-- COMPARE PRODUCTS MODAL -->
+            <div id="productCompareModal" class="chat-drawer" style="width: 90%; max-width: 820px; z-index: 1000; height: 85%; transform: translateY(110%);" role="dialog" aria-modal="true" aria-label="Product Comparison Panel">
+                <div class="chat-header">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path></svg>
+                        <h4 style="margin:0;">Formula Comparer</h4>
+                    </div>
+                    <button class="chat-close-btn" onclick="closeCompareModal()" aria-label="Close Comparison Panel">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                
+                <div class="chat-messages-container" style="padding: 1.5rem; overflow-y: auto;">
+                    <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
+                        <span style="font-size: 0.9rem; font-weight: 700;">Compare current product with:</span>
+                        <select id="compareSelectTarget" onchange="loadProductComparison()" style="background: var(--bg-base); color: var(--text-primary); border: 1px solid var(--border-light); padding: 0.5rem; border-radius: 8px; font-size: 0.85rem; cursor: pointer;">
+                            <!-- Option tags populates dynamically -->
+                        </select>
+                    </div>
+
+                    <div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-light);">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.82rem; min-width: 600px; background: var(--bg-card);">
+                            <thead>
+                                <tr style="border-bottom: 2px solid var(--border-light); background: rgba(0,0,0,0.02);">
+                                    <th style="padding: 0.75rem 1rem; width: 180px;">Criteria</th>
+                                    <th style="padding: 0.75rem 1rem; font-weight: 700; color: var(--brand-sage);" id="compProdAName">Product A</th>
+                                    <th style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-rose);" id="compProdBName">Product B</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compareTableBody">
+                                <!-- JS Compare rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI Skincare Advisor Chat Side-drawer -->
+        <div class="chat-drawer" id="chatDrawer" role="dialog" aria-modal="false" aria-label="AI Skincare Consultant Chat">
+            <div class="chat-header">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <div style="width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981;"></div>
+                    <h4>Aria - Smart Skin Consultant</h4>
+                </div>
+                <button class="chat-close-btn" onclick="toggleChatDrawer()" aria-label="Close Chat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <div class="chat-messages-container" id="chatMessages">
+                <div class="chat-bubble assistant">
+                    Hi! I am Aria, your skincare AI advisor. Ask me anything about recommended ingredients, layering actives, or how to treat your skin profile!
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <input type="text" class="chat-input-field" id="chatInputField" placeholder="Ask about layering, Salicylic Acid, etc..." onkeypress="handleChatEnter(event)">
+                <button class="chat-send-btn" onclick="sendChatMessage()" aria-label="Send message">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Chat Drawer Trigger Button -->
+        <button class="floating-chat-trigger" id="chatTriggerBtn" onclick="toggleChatDrawer()" aria-label="Open Skincare AI Chat Advisor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <!-- Sparkle circles inside balloon -->
+                <circle cx="12" cy="9" r="1.5" fill="white"></circle>
+                <circle cx="15" cy="11" r="1" fill="white"></circle>
+            </svg>
+        </button>
+
+    </div>
+
+    <!-- Script Entries (Loaded sequentially to support direct local execution via file:// protocol) -->
+    <script src="db.js"></script>
+    <script src="ai.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
